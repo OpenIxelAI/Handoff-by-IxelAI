@@ -22,9 +22,9 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
-UPDATED = "2026-11-30"
+UPDATED = "2026-12-07"
 SOURCES = (
-    ("BenchLM coding ranking (SWE-bench Verified, LiveCodeBench), Nov 27 2026", "https://benchlm.ai/coding"),
+    ("BenchLM coding ranking (SWE-bench Verified, LiveCodeBench), Dec 6 2026", "https://benchlm.ai/coding"),
     ("BenchLM SWE-bench Verified, open models included, Oct 10 2026",
      "https://benchlm.ai/benchmarks/swe-bench-verified"),
     ("Morph: best open-source LLMs (Terminal-Bench 2.1, GPQA, HLE), Oct 3 2026",
@@ -38,7 +38,7 @@ SOURCES = (
      "https://www.eesel.ai/blog/gemini-4-argon-pricing"),
     ("GPT-6.2 Astra and Sol (Nov 17 2026): gpt-6.2-astra ($8 in, $40 out) and gpt-6.2-sol ($2 in, $10 out) in "
      "Codex on Plus and Pro", "https://www.thedevdrift.com/blog/openai-gpt-6-2-astra-sol-pricing-chatgpt-codex-api"),
-    ("Gemini 4 Neon (Nov 18 2026): gemini-4-neon, $3 in, $15 out, 6th on BenchLM coding (Nov 27); Antigravity's "
+    ("Gemini 4 Neon (Nov 18 2026): gemini-4-neon, $3 in, $15 out, 3rd on BenchLM coding (Dec 6); Antigravity's "
      "default on AI Pro and Ultra", "https://enjoy.dev/blog/gemini-4-neon/"),
     ("Claude Fable 5.2 (Nov 9 2026): claude-fable-5-2, $8 in, $40 out (20% below Fable 5.1, twice Opus 5.5); "
      "Claude Code's fable alias now runs it", "https://llm-stats.com/blog/research/claude-fable-5-2-launch"),
@@ -121,7 +121,7 @@ TIERS: dict[str, list[dict[str, str]]] = {
                                                "Astra"},
         {"model": "codex:gpt-6-astra", "note": "on a ChatGPT plan"},
         {"model": "antigravity:gemini-4-neon",
-         "note": "Google's newest, 6th on BenchLM coding and Antigravity's default on AI Pro and Ultra; for answers "
+         "note": "Google's newest, 3rd on BenchLM coding and Antigravity's default on AI Pro and Ultra; for answers "
                  "and reviews through Ixel MAT, not an edit worker here"},
         {"model": "antigravity:gemini-4-argon",
          "note": "Google's newest, first on Arena's text board and 6th on BenchLM coding: AI Pro (its own "
