@@ -22,9 +22,9 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
-UPDATED = "2026-12-14"
+UPDATED = "2026-12-21"
 SOURCES = (
-    ("BenchLM coding ranking (SWE-bench Verified, LiveCodeBench), Dec 14 2026", "https://benchlm.ai/coding"),
+    ("BenchLM coding ranking (SWE-bench Verified, LiveCodeBench), Dec 20 2026", "https://benchlm.ai/coding"),
     ("BenchLM SWE-bench Verified, open models included, Oct 10 2026",
      "https://benchlm.ai/benchmarks/swe-bench-verified"),
     ("Morph: best open-source LLMs (Terminal-Bench 2.1, GPQA, HLE), Oct 3 2026",
@@ -36,12 +36,12 @@ SOURCES = (
      "https://smartscope.blog/en/blog/antigravity-gemini-4-argon-availability-paid-pro-requirements-2026/"),
     ("Gemini 4 Argon API price: $4 in, $20 out from Dec 1 2026, after a $2/$10 introductory offer",
      "https://www.eesel.ai/blog/gemini-4-argon-pricing"),
-    ("GPT-6.3 Astra (Dec 11 2026): gpt-6.3-astra in Codex on Plus and Pro, $8 in, $40 out; BenchLM's estimate puts "
-     "it first, Cognition's FrontierCode just behind Opus 5.5 and Fable 5.2",
+    ("GPT-6.3 Astra (Dec 11 2026): gpt-6.3-astra in Codex on Plus and Pro, $8 in, $40 out; first on BenchLM coding "
+     "(96.3%, measured, no longer an estimate, Dec 20)",
      "https://repowise.dev/blog/guides/gpt-6-3-astra-codex"),
     ("GPT-6.2 Astra and Sol (Nov 17 2026): gpt-6.2-astra ($8 in, $40 out) and gpt-6.2-sol ($2 in, $10 out) in "
      "Codex on Plus and Pro", "https://www.thedevdrift.com/blog/openai-gpt-6-2-astra-sol-pricing-chatgpt-codex-api"),
-    ("Gemini 4 Neon (Nov 18 2026): gemini-4-neon, $3 in, $15 out, 2nd on BenchLM coding (Dec 14); Antigravity's "
+    ("Gemini 4 Neon (Nov 18 2026): gemini-4-neon, $3 in, $15 out, 2nd on BenchLM coding (Dec 20); Antigravity's "
      "default on AI Pro and Ultra", "https://enjoy.dev/blog/gemini-4-neon/"),
     ("Claude Fable 5.2 (Nov 9 2026): claude-fable-5-2, $8 in, $40 out (20% below Fable 5.1, twice Opus 5.5); "
      "Claude Code's fable alias now runs it", "https://llm-stats.com/blog/research/claude-fable-5-2-launch"),
@@ -51,8 +51,11 @@ SOURCES = (
      "https://nerdschalk.com/gpt-6-1-terra-chatgpt-codex-availability/"),
     ("Kimi K3.1 Pro (Oct 23 2026): 10th on Arena webdev (preliminary), above GPT-6 Sol; BenchLM's best open model",
      "https://www.developersdigest.tech/benchmarks/lmarena"),
-    ("Gemini 4 Carbon (Oct 28 2026), 3rd on BenchLM coding and 1st on Arena text: not out yet (no API id; cyber "
-     "defenders first), so not ranked", "https://nerdschalk.com/gemini-4-carbon-public-release-date-what-google-has-announced/"),
+    ("Gemini 4 Carbon (out Nov 10 2026): gemini-4-carbon, $4 in, $20 out from Dec 1; tied 3rd on BenchLM coding "
+     "(Dec 20); Antigravity on Ultra only",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"),
+    ("Gemini Helium (Dec 18 2026): $1.50 in, $7.50 out, 15th on BenchLM coding; no API id published yet, so not "
+     "ranked", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"),
     ("Artificial Analysis text-to-image arena", "https://artificialanalysis.ai/image/leaderboard/text-to-image"),
     ("Artificial Analysis text-to-video arena", "https://artificialanalysis.ai/video/leaderboard/text-to-video"),
     ("Handoff's own runs: Fable plans best, Haiku and qwen3:4b-instruct do small steps well (2026-10-11)", ""),
@@ -76,7 +79,7 @@ JOBS = {
 # server they're the same models.
 RANKS: dict[str, list[str]] = {
     "coding": [
-        "claude:claude-fable-5-2", "codex:gpt-6.3-astra", "codex:gpt-6.2-astra", "claude:claude-opus-5-5",
+        "codex:gpt-6.3-astra", "claude:claude-fable-5-2", "codex:gpt-6.2-astra", "claude:claude-opus-5-5",
         "claude:claude-sonnet-5-5", "codex:gpt-6.2-sol", "codex:gpt-6-astra", "claude:claude-fable-5-1",
         "codex:gpt-6.1-sol", "codex:gpt-6.1-terra", "codex:gpt-6-sol", "kimi:kimi-k3.1-pro", "grok:grok-4.7",
         "codex:gpt-5.5", "kimi:kimi-k3", "cline:claude-sonnet-5-5", "ollama:qwen3.6:27b", "ollama:qwen3.6:35b",
@@ -92,17 +95,19 @@ RANKS: dict[str, list[str]] = {
     ],
     "review": [
         "claude:claude-opus-5-5", "codex:gpt-6.3-astra", "codex:gpt-6.2-astra", "codex:gpt-6-astra",
-        "claude:claude-fable-5-2", "claude:claude-fable-5-1", "gemini:gemini-4-argon", "gemini:gemini-4-neon",
-        "gemini:gemini-3.1-pro-preview", "kimi:kimi-k3", "grok:grok-4.7", "claude:claude-sonnet-5-5",
-        "antigravity:gemini-4-argon", "antigravity:gemini-4-neon", "antigravity:gemini-3.1-pro-preview",
-        "ollama:gpt-oss:120b", "ollama:qwen3.6:27b", "local:",
+        "claude:claude-fable-5-2", "claude:claude-fable-5-1", "gemini:gemini-4-carbon", "gemini:gemini-4-argon",
+        "gemini:gemini-4-neon", "gemini:gemini-3.1-pro-preview", "kimi:kimi-k3", "grok:grok-4.7",
+        "claude:claude-sonnet-5-5", "antigravity:gemini-4-carbon", "antigravity:gemini-4-argon",
+        "antigravity:gemini-4-neon", "antigravity:gemini-3.1-pro-preview", "ollama:gpt-oss:120b", "ollama:qwen3.6:27b",
+        "local:",
     ],
     "writing": [
-        "gemini:gemini-4-argon", "gemini:gemini-4-neon", "claude:claude-opus-5-5", "claude:claude-fable-5-2",
-        "claude:claude-fable-5-1", "codex:gpt-6.3-astra", "codex:gpt-6.2-astra", "codex:gpt-6-astra",
-        "gemini:gemini-3.1-pro-preview", "kimi:kimi-k3", "grok:grok-4.7", "claude:claude-sonnet-5-5",
-        "antigravity:gemini-4-argon", "antigravity:gemini-4-neon", "antigravity:gemini-3.1-pro-preview",
-        "ollama:qwen3.6:27b", "ollama:gemma4:12b", "local:",
+        "gemini:gemini-4-carbon", "gemini:gemini-4-argon", "gemini:gemini-4-neon", "claude:claude-opus-5-5",
+        "claude:claude-fable-5-2", "claude:claude-fable-5-1", "codex:gpt-6.3-astra", "codex:gpt-6.2-astra",
+        "codex:gpt-6-astra", "gemini:gemini-3.1-pro-preview", "kimi:kimi-k3", "grok:grok-4.7",
+        "claude:claude-sonnet-5-5", "antigravity:gemini-4-carbon", "antigravity:gemini-4-argon",
+        "antigravity:gemini-4-neon", "antigravity:gemini-3.1-pro-preview", "ollama:qwen3.6:27b", "ollama:gemma4:12b",
+        "local:",
     ],
     "images": [
         "codex:gpt-image-2.5", "gemini:nano-banana-2.1", "grok:grok-imagine-image-2.0", "flux:flux-3",
@@ -117,19 +122,23 @@ RANKS: dict[str, list[str]] = {
 # to run them.
 TIERS: dict[str, list[dict[str, str]]] = {
     "top": [
-        {"model": "claude:claude-fable-5-2", "note": "the best planner, first on BenchLM coding; twice Opus's price, "
-                                                   "so for hard tasks"},
+        {"model": "claude:claude-fable-5-2", "note": "the best planner, tied 3rd on BenchLM coding; twice Opus's "
+                                                   "price, so for hard tasks"},
         {"model": "claude:claude-fable-5-1", "note": "Fable 5.2 does better for less; the dearest Claude"},
         {"model": "claude:claude-opus-5-5", "note": "plans and reviews well at about 40% of Fable's price"},
-        {"model": "codex:gpt-6.3-astra", "note": "on a ChatGPT plan: OpenAI's best, at GPT-6.2 Astra's price"},
-        {"model": "codex:gpt-6.2-astra", "note": "on a ChatGPT plan: second on BenchLM coding, for less than GPT-6 "
+        {"model": "codex:gpt-6.3-astra", "note": "on a ChatGPT plan: first on BenchLM coding, at GPT-6.2 "
+                                               "Astra's price"},
+        {"model": "codex:gpt-6.2-astra", "note": "on a ChatGPT plan: 5th on BenchLM coding, for less than GPT-6 "
                                                "Astra"},
         {"model": "codex:gpt-6-astra", "note": "on a ChatGPT plan"},
+        {"model": "antigravity:gemini-4-carbon",
+         "note": "Google's best, tied 3rd on BenchLM coding: Ultra only in Antigravity; for answers and reviews "
+                 "through Ixel MAT, not an edit worker here"},
         {"model": "antigravity:gemini-4-neon",
          "note": "Google's newest, 2nd on BenchLM coding and Antigravity's default on AI Pro and Ultra; for answers "
                  "and reviews through Ixel MAT, not an edit worker here"},
         {"model": "antigravity:gemini-4-argon",
-         "note": "Google's newest, first on Arena's text board and 6th on BenchLM coding: AI Pro (its own "
+         "note": "Google's newest, first on Arena's text board (Nov 6) and 16th on BenchLM coding: AI Pro (its own "
                  "weekly quota) or Ultra; for answers "
                  "and reviews through Ixel MAT, not an edit worker here"},
         {"model": "antigravity:gemini-3.1-pro-preview",
@@ -148,7 +157,7 @@ TIERS: dict[str, list[dict[str, str]]] = {
         {"model": "codex:gpt-6.1-sol", "note": "on a ChatGPT plan"},
         {"model": "codex:gpt-6.1-terra", "note": "on a ChatGPT plan; half Sol 6.1's price, a little behind it"},
         {"model": "antigravity:gemini-4-hydrogen",
-         "note": "Google's fast, cheap one, 6th on BenchLM coding: AI Pro in Antigravity; for answers and reviews "
+         "note": "Google's fast, cheap one, 21st on BenchLM coding: AI Pro in Antigravity; for answers and reviews "
                  "through Ixel MAT, not an edit worker here"},
         {"model": "ollama:qwen3.6:27b", "note": "open, 27B: needs a 32 GB Mac or a 24 GB GPU"},
         {"model": "ollama:qwen3.6:35b", "note": "open, 35B (3B active): fast for its size; 32 GB or more"},
@@ -191,11 +200,11 @@ ALIASES = {"claude": {"fable": "claude-fable-5-2", "opus": "claude-opus-5-5", "s
 # price from Dec 1 2026 (the introductory $2/$10 ends Nov 30). Fable 5.2 (2026-11-16): $8 in, 20% below Fable 5.1,
 # so 76 against 5.1's measured 95 (twice Opus, as Anthropic prices them). GPT-6.1 Terra: $1 in, $5 out. Gemini 4
 # Hydrogen: $1.50 in, $7.50 out. GPT-6.2 Astra (2026-11-23): $8 in, $40 out; GPT-6.2 Sol: $2 in, $10 out; Gemini 4
-# Neon: $3 in, $15 out. GPT-6.3 Astra (2026-12-14): $8 in, $40 out.
+# Neon: $3 in, $15 out. GPT-6.3 Astra (2026-12-14): $8 in, $40 out. Gemini 4 Carbon (2026-12-21): $4 in, $20 out.
 COST = {"claude-fable-5-2": 76, "claude-fable-5-1": 95, "claude-opus-5-5": 38, "claude-sonnet-5-5": 19,
         "claude-haiku-5-5": 1, "gpt-6.3-astra": 80, "gpt-6.2-astra": 80, "gpt-6-astra": 100, "grok-4.7": 20,
         "gemini-3.1-pro-preview": 20, "gemini-4-argon": 40, "gemini-4-hydrogen": 15, "gemini-4-neon": 30,
-        "gpt-6.2-sol": 20, "gpt-6.1-sol": 20, "gpt-6.1-terra": 10, "gpt-6-luna": 1}
+        "gemini-4-carbon": 40, "gpt-6.2-sol": 20, "gpt-6.1-sol": 20, "gpt-6.1-terra": 10, "gpt-6-luna": 1}
 # The model an agent runs when the approval names none
 DEFAULT_MODEL = {"claude": "claude-opus-5-5"}
 # The kind of run → the job its fallbacks come from

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "ranks": {
   "coding": [
-   "claude:claude-fable-5-2",
    "codex:gpt-6.3-astra",
+   "claude:claude-fable-5-2",
    "codex:gpt-6.2-astra",
    "claude:claude-opus-5-5",
    "claude:claude-sonnet-5-5",
@@ -55,12 +55,14 @@
    "codex:gpt-6-astra",
    "claude:claude-fable-5-2",
    "claude:claude-fable-5-1",
+   "gemini:gemini-4-carbon",
    "gemini:gemini-4-argon",
    "gemini:gemini-4-neon",
    "gemini:gemini-3.1-pro-preview",
    "kimi:kimi-k3",
    "grok:grok-4.7",
    "claude:claude-sonnet-5-5",
+   "antigravity:gemini-4-carbon",
    "antigravity:gemini-4-argon",
    "antigravity:gemini-4-neon",
    "antigravity:gemini-3.1-pro-preview",
@@ -69,6 +71,7 @@
    "local:"
   ],
   "writing": [
+   "gemini:gemini-4-carbon",
    "gemini:gemini-4-argon",
    "gemini:gemini-4-neon",
    "claude:claude-opus-5-5",
@@ -81,6 +84,7 @@
    "kimi:kimi-k3",
    "grok:grok-4.7",
    "claude:claude-sonnet-5-5",
+   "antigravity:gemini-4-carbon",
    "antigravity:gemini-4-argon",
    "antigravity:gemini-4-neon",
    "antigravity:gemini-3.1-pro-preview",
@@ -106,7 +110,7 @@
   "top": [
    {
     "model": "claude:claude-fable-5-2",
-    "note": "the best planner, first on BenchLM coding; twice Opus's price, so for hard tasks"
+    "note": "the best planner, tied 3rd on BenchLM coding; twice Opus's price, so for hard tasks"
    },
    {
     "model": "claude:claude-fable-5-1",
@@ -118,15 +122,19 @@
    },
    {
     "model": "codex:gpt-6.3-astra",
-    "note": "on a ChatGPT plan: OpenAI's best, at GPT-6.2 Astra's price"
+    "note": "on a ChatGPT plan: first on BenchLM coding, at GPT-6.2 Astra's price"
    },
    {
     "model": "codex:gpt-6.2-astra",
-    "note": "on a ChatGPT plan: second on BenchLM coding, for less than GPT-6 Astra"
+    "note": "on a ChatGPT plan: 5th on BenchLM coding, for less than GPT-6 Astra"
    },
    {
     "model": "codex:gpt-6-astra",
     "note": "on a ChatGPT plan"
+   },
+   {
+    "model": "antigravity:gemini-4-carbon",
+    "note": "Google's best, tied 3rd on BenchLM coding: Ultra only in Antigravity; for answers and reviews through Ixel MAT, not an edit worker here"
    },
    {
     "model": "antigravity:gemini-4-neon",
@@ -134,7 +142,7 @@
    },
    {
     "model": "antigravity:gemini-4-argon",
-    "note": "Google's newest, first on Arena's text board and 6th on BenchLM coding: AI Pro (its own weekly quota) or Ultra; for answers and reviews through Ixel MAT, not an edit worker here"
+    "note": "Google's newest, first on Arena's text board (Nov 6) and 16th on BenchLM coding: AI Pro (its own weekly quota) or Ultra; for answers and reviews through Ixel MAT, not an edit worker here"
    },
    {
     "model": "antigravity:gemini-3.1-pro-preview",
@@ -184,7 +192,7 @@
    },
    {
     "model": "antigravity:gemini-4-hydrogen",
-    "note": "Google's fast, cheap one, 6th on BenchLM coding: AI Pro in Antigravity; for answers and reviews through Ixel MAT, not an edit worker here"
+    "note": "Google's fast, cheap one, 21st on BenchLM coding: AI Pro in Antigravity; for answers and reviews through Ixel MAT, not an edit worker here"
    },
    {
     "model": "ollama:qwen3.6:27b",

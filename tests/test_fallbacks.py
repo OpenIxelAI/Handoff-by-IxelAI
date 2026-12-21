@@ -133,7 +133,7 @@ def test_a_model_is_never_replaced_by_a_dearer_one():
     assert not any(m in f for f in found for m in (SONNET, OPUS, FABLE)) and any("ollama:" in f for f in found)
     # Fable 5.1, the dearest Claude, can go to the better, cheaper models ranked above it
     assert rankings.fallbacks("coding", "claude", FABLE, None, rankings.RANKS)[:4] == [
-        "claude:claude-fable-5-2", "codex:gpt-6.3-astra", "codex:gpt-6.2-astra", f"claude:{OPUS}"]
+        "codex:gpt-6.3-astra", "claude:claude-fable-5-2", "codex:gpt-6.2-astra", f"claude:{OPUS}"]
 
 
 def test_answer_fallbacks_name_agents_once():
